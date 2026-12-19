@@ -1,0 +1,12 @@
+image_size: 64
+input_channels: 3
+output_channels: 1
+unet_channels: [32, 64, 128]
+train_timesteps: 200
+prediction_type: epsilon
+beta_schedule: squaredcos_cap_v2
+sampling: DDIM
+sampling_steps: 30
+eta: 0.0
+known_mask_value: 1
+missing_mask_value: 0

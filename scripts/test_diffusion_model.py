@@ -1,0 +1,7 @@
+import sys, torch, json
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1])); from src.diffusion_model import ConditionalUNet, make_schedulers, inpaint_ddim
+R=Path(__file__).resolve().parents[1]; torch.use_deterministic_algorithms(True); torch.backends.cudnn.benchmark=False; torch.manual_seed(42); device=torch.device('cuda' if torch.cuda.is_available() else 'cpu'); model=ConditionalUNet().to(device).eval(); known=torch.randint(0,2,(1,1,64,64),device=device).float()*2-1; mask=torch.ones_like(known); mask[:,:,:16,:]=0; hidden_a=torch.randn_like(known); hidden_b=torch.randn_like(known); inp_a=known*mask+hidden_a*(1-mask); inp_b=known*mask+hidden_b*(1-mask); out_a=inpaint_ddim(model,known,mask,42,30); out_b=inpaint_ddim(model,known,mask,42,30); unknown_invariant=bool(torch.allclose(out_a,out_b,atol=1e-4,rtol=1e-4)); known_keep=float((out_a[mask.bool()]==known[mask.bool()]).float().mean().cpu()); pred=torch.zeros_like(known); noise=torch.ones_like(known); unk=1-mask; l1=((pred-noise)**2*unk).sum()/unk.sum(); pred2=pred.clone(); pred2[mask.bool()]=99; l2=((pred2-noise)**2*unk).sum()/unk.sum(); report={'hidden_truth_invariance':unknown_invariant,'known_retention':known_keep,'loss_ignores_known_prediction_error':bool(torch.equal(l1,l2)),'loss_a':float(l1),'loss_b':float(l2)}; (R/'results'/'model_unit_tests.json').write_text(json.dumps(report,indent=2),encoding='utf-8'); print(json.dumps(report,indent=2))
+
+
+

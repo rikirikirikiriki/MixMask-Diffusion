@@ -1,0 +1,17 @@
+# Private datasets and generated raster tiles
+/data/raw/
+/data/processed/
+*.npy
+*.tif
+*.tiff
+# Local environments and generated files
+.conda-env/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+results/checkpoints/
+results/cache/
+*.pt
+*.pth
+.env

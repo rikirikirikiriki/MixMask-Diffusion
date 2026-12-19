@@ -1,0 +1,30 @@
+[
+  {
+    "model": "Random-DDPM",
+    "mask_policy": "pixel",
+    "epochs": 40,
+    "updates": 5000,
+    "best_epoch": 35,
+    "best_val_iou_unknown_mean": 0.3532049059867859,
+    "elapsed_seconds": 147.31008890000157,
+    "device": "cuda",
+    "batch_size": 16,
+    "learning_rate": 0.0002,
+    "seed": 42,
+    "initial_weight_sha256": "82b04c8b22742043770da1bd1ed67490fb013ba7e7efd64d4aadf408dd8f944b"
+  },
+  {
+    "model": "MixMask-DDPM",
+    "mask_policy": "mix",
+    "epochs": 40,
+    "updates": 5000,
+    "best_epoch": 40,
+    "best_val_iou_unknown_mean": 0.36057660977045697,
+    "elapsed_seconds": 150.21365829999922,
+    "device": "cuda",
+    "batch_size": 16,
+    "learning_rate": 0.0002,
+    "seed": 42,
+    "initial_weight_sha256": "82b04c8b22742043770da1bd1ed67490fb013ba7e7efd64d4aadf408dd8f944b"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "n_test": 200,
+  "expected_records": 3000,
+  "actual_records": 3000,
+  "methods": [
+    "Nearest Fill",
+    "Random-DDPM",
+    "MixMask-DDPM"
+  ],
+  "conditions": [
+    "pixel_25",
+    "rectangle_25",
+    "stripe_25",
+    "rectangle_10",
+    "rectangle_40"
+  ],
+  "metric_scope": "unknown pixels only",
+  "known_retention_min": 1.0
+}
